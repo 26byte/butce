@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090D16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="1M Hedef" />
   <title>1M Hedef — Haftalık Bütçe & PPF Takip</title>
+  <link rel="manifest" href="./manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,11 +37,9 @@
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
     }
-    /* Özel kaydırma çubuğu */
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-track { background: #090D16; }
     ::-webkit-scrollbar-thumb { background: #374151; border-radius: 9999px; }
-    /* Güvenli alt boşluk */
     .pb-safe { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
     .bottom-nav-safe { padding-bottom: env(safe-area-inset-bottom); }
     @keyframes pulseBorder {
@@ -56,7 +59,7 @@
       </svg>
     </div>
     <p class="text-sm font-medium text-gray-300">Kişisel finans verilerin yükleniyor...</p>
-    <p id="authStatusText" class="text-xs text-gray-500 mt-1">Güvenli bulut bağlantısı kuruluyor</p>
+    <p id="authStatusText" class="text-xs text-gray-500 mt-1">Yerel hafıza okunuyor</p>
   </div>
 
   <!-- Toast Bildirim Alanı -->
@@ -65,7 +68,7 @@
   <!-- Ana Uygulama Konteyneri -->
   <div class="max-w-lg mx-auto min-h-screen flex flex-col relative pb-safe">
 
-    <!-- SABİT ÜST HEDEF BAREMİ (1.000.000 TL) -->
+    <!-- SABİT ÜST HEDEF BAREMİ -->
     <header class="sticky top-0 z-30 bg-[#090D16]/95 backdrop-blur-md border-b border-gray-800/80 px-4 pt-3 pb-3">
       <div class="flex items-center justify-between mb-1.5">
         <div class="flex items-center gap-2">
@@ -78,13 +81,12 @@
         </div>
         <div class="flex items-center gap-2">
           <span id="goalPercentBadge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">%0,0</span>
-          <button id="openSettingsBtn" class="p-1.5 rounded-lg bg-gray-800/80 hover:bg-gray-700 text-gray-300 transition" title="Ayarlar">
+          <button id="openSettingsBtn" class="p-1.5 rounded-lg bg-gray-800/80 hover:bg-gray-700 text-gray-300 transition" title="Ayarlar & Yedek">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           </button>
         </div>
       </div>
 
-      <!-- İlerleme Çubuğu -->
       <div class="w-full h-2.5 bg-gray-800 rounded-full overflow-hidden mb-1.5">
         <div id="goalProgressBar" class="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 rounded-full transition-all duration-500" style="width: 0%"></div>
       </div>
@@ -98,12 +100,8 @@
     <!-- SEKMELERİN İÇERİK ALANI -->
     <main class="flex-1 px-4 pt-4 space-y-4">
 
-      <!-- ========================================================= -->
       <!-- SEKME 1: ÖZET & HAFTALIK TAKİP -->
-      <!-- ========================================================= -->
       <section id="tab-overview" class="tab-content space-y-4">
-
-        <!-- 4'lü Özet Kartları -->
         <div class="grid grid-cols-2 gap-2.5">
           <div class="bg-[#111827] border border-gray-800 rounded-2xl p-3.5">
             <p class="text-[11px] text-gray-400 font-medium">Güncel PPF Bakiyesi</p>
@@ -127,27 +125,23 @@
           </div>
         </div>
 
-        <!-- HAFTALIK HARCAMA SINIRI VE DURDURUCU UYARI SİSTEMİ -->
+        <!-- HAFTALIK HARCAMA SINIRI -->
         <div id="limitCard" class="bg-[#111827] border border-gray-800 rounded-2xl p-4 transition-all duration-300">
           <div class="flex items-center justify-between mb-2">
             <div>
-              <h2 class="text-sm font-bold text-white flex items-center gap-1.5">
-                Haftalık Cep Harcaması Limiti
-              </h2>
+              <h2 class="text-sm font-bold text-white">Haftalık Cep Harcaması Limiti</h2>
               <p class="text-[11px] text-gray-400">Bu haftaki canlı harcama kontrolü</p>
             </div>
             <button id="editLimitBtn" class="text-xs font-semibold px-2.5 py-1 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 transition">
-              Limit: <span id="weeklyLimitDisplay">4.200 ₺</span>
+              Limit: <span id="weeklyLimitDisplay">4.210 ₺</span>
             </button>
           </div>
 
-          <!-- Canlı Uyarı Bandı -->
           <div id="limitAlertBanner" class="rounded-xl p-3 mb-3 text-xs font-semibold flex items-start gap-2 bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
             <span id="limitAlertIcon" class="text-base leading-none">✅</span>
             <span id="limitAlertMessage">Plan dahilindesin, harika gidiyorsun.</span>
           </div>
 
-          <!-- Harcama Çubuğu -->
           <div class="flex items-end justify-between mb-1.5">
             <div>
               <span class="text-xs text-gray-400">Bu Hafta Harcanan:</span>
@@ -159,18 +153,17 @@
             <div id="limitProgressBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
 
-          <!-- Hızlı Harcama Ekleme Butonları -->
           <div class="flex gap-2">
-            <button id="quickAddExpenseBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold transition flex items-center justify-center gap-1.5">
-              <span>+ Harcama Gir</span>
+            <button id="quickAddExpenseBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold transition">
+              + Harcama Gir
             </button>
-            <button id="quickAddIncomeBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-bold transition flex items-center justify-center gap-1.5">
-              <span>+ Haftalık Gelir Gir</span>
+            <button id="quickAddIncomeBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-bold transition">
+              + Haftalık Gelir Gir
             </button>
           </div>
         </div>
 
-        <!-- BU HAFTANIN HAREKETLERİ VE HAFTAYI KAPATMA -->
+        <!-- BU HAFTANIN HAREKETLERİ -->
         <div class="bg-[#111827] border border-gray-800 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -182,7 +175,6 @@
             </button>
           </div>
 
-          <!-- Bu Hafta Rakamları -->
           <div class="grid grid-cols-3 gap-2 text-center">
             <div class="bg-[#161F33] rounded-xl p-2.5 border border-gray-800">
               <p class="text-[10px] text-gray-400">Haftalık Gelir</p>
@@ -198,7 +190,6 @@
             </div>
           </div>
 
-          <!-- Sabit Aylık Gider Payı Bilgilendirmesi -->
           <label class="flex items-center justify-between bg-[#161F33] rounded-xl px-3 py-2 border border-gray-800 cursor-pointer">
             <div class="text-xs">
               <span class="text-gray-200 font-medium">Aylık sabit gider payını düş</span>
@@ -207,24 +198,16 @@
             <input id="deductFixedShareCheckbox" type="checkbox" checked class="w-4 h-4 accent-emerald-500 rounded" />
           </label>
 
-          <!-- Bu Haftaki Kalemler Listesi -->
-          <div id="currentWeekEntriesList" class="space-y-1.5 max-h-52 overflow-y-auto pr-1">
-            <!-- JS ile doldurulacak -->
-          </div>
+          <div id="currentWeekEntriesList" class="space-y-1.5 max-h-52 overflow-y-auto pr-1"></div>
 
-          <!-- Haftayı Kaydet & PPF'ye Aktar Butonu -->
           <button id="closeWeekBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-gray-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition active:scale-[0.98]">
             Bu Haftayı Kaydet & Artanı PPF'ye Aktar
           </button>
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SEKME 2: DİNAMİK PLAN & GELİR / GİDER YÖNETİMİ -->
-      <!-- ========================================================= -->
+      <!-- SEKME 2: DİNAMİK PLAN -->
       <section id="tab-plan" class="tab-content hidden space-y-4">
-
-        <!-- Otomatik Hesaplanan Haftalık Plan Özeti -->
         <div class="bg-gradient-to-br from-[#131D31] to-[#0F172A] border border-indigo-500/30 rounded-2xl p-4">
           <div class="flex items-center justify-between mb-2">
             <h2 class="text-sm font-bold text-white">Otomatik Haftalık Plan Projeksiyonu</h2>
@@ -245,11 +228,10 @@
             </div>
           </div>
           <p class="text-[11px] text-gray-400 mt-2.5 leading-relaxed">
-            Bir öğrenci iptal ederse veya işsizlik maaşı kesilirse yanındaki <strong>anahtardan pasife al</strong> veya <strong>(-)</strong> ile sil; tüm plan ve 1 Milyon ₺ tarihi anında güncellenir.
+            Bir öğrenci iptal ederse, yeni öğrenci başlarsa veya işsizlik maaşı değişirse yanındaki <strong>anahtardan aç/kapat</strong> veya <strong>(-)</strong> ile sil; tüm plan anında güncellenir.
           </p>
         </div>
 
-        <!-- GELİRLER KARTI -->
         <div class="bg-[#111827] border border-gray-800 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -263,7 +245,6 @@
           <div id="incomeList" class="space-y-2"></div>
         </div>
 
-        <!-- SABİT AYLIK GİDERLER KARTI -->
         <div class="bg-[#111827] border border-gray-800 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -277,7 +258,6 @@
           <div id="fixedExpenseList" class="space-y-2"></div>
         </div>
 
-        <!-- HAFTALIK CEP HARCAMALARI KARTI -->
         <div class="bg-[#111827] border border-gray-800 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -292,12 +272,8 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
       <!-- SEKME 3: BORÇLAR VE ALACAKLAR -->
-      <!-- ========================================================= -->
       <section id="tab-debts" class="tab-content hidden space-y-4">
-
-        <!-- Borç & Alacak Özet Barı -->
         <div class="grid grid-cols-2 gap-2.5">
           <div class="bg-[#111827] border border-rose-500/25 rounded-2xl p-3.5">
             <p class="text-[11px] text-gray-400">Toplam Kalan Borç</p>
@@ -309,7 +285,6 @@
           </div>
         </div>
 
-        <!-- ALACAKLAR -->
         <div class="bg-[#111827] border border-gray-800 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -323,12 +298,11 @@
           <div id="receivableList" class="space-y-2.5"></div>
         </div>
 
-        <!-- BORÇLAR -->
         <div class="bg-[#111827] border border-gray-800 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
               <h3 class="text-sm font-bold text-rose-400">Kalan Borçlarım</h3>
-              <p class="text-[11px] text-gray-400">Taksit öde, kısmi öde veya tamamen kapat</p>
+              <p class="text-[11px] text-gray-400">Taksit öde veya tamamen kapat</p>
             </div>
             <button onclick="openDebtModal('debt')" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-xs font-bold transition">
               + Borç Ekle
@@ -338,12 +312,8 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
       <!-- SEKME 4: PPF BİLEŞİK GETİRİ & GEÇMİŞ -->
-      <!-- ========================================================= -->
       <section id="tab-ppf" class="tab-content hidden space-y-4">
-
-        <!-- PPF Ana Kartı -->
         <div class="bg-gradient-to-br from-emerald-950/60 via-[#111827] to-[#111827] border border-emerald-500/30 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -373,18 +343,14 @@
           </div>
         </div>
 
-        <!-- PPF Büyüme Grafiği (SVG) -->
         <div class="bg-[#111827] border border-gray-800 rounded-2xl p-4">
           <div class="flex items-center justify-between mb-3">
             <h3 class="text-sm font-bold text-white">PPF Büyüme Grafiği</h3>
             <span class="text-[11px] text-gray-400">Haftalık birikim trendi</span>
           </div>
-          <div id="ppfChartContainer" class="w-full h-44 flex items-center justify-center bg-[#0D1322] rounded-xl border border-gray-800/80 p-2">
-            <!-- SVG Grafik buraya çizilir -->
-          </div>
+          <div id="ppfChartContainer" class="w-full h-44 flex items-center justify-center bg-[#0D1322] rounded-xl border border-gray-800/80 p-2"></div>
         </div>
 
-        <!-- Geçmiş Haftalar Listesi -->
         <div class="bg-[#111827] border border-gray-800 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-white">Kapatılan Haftalar Geçmişi</h3>
@@ -396,7 +362,7 @@
 
     </main>
 
-    <!-- ALT NAVİGASYON BARI (MOBİL ÖNCELİKLİ) -->
+    <!-- ALT NAVİGASYON BARI -->
     <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#0D1322]/95 backdrop-blur-lg border-t border-gray-800 bottom-nav-safe">
       <div class="max-w-lg mx-auto grid grid-cols-4 h-16">
         <button data-tab="overview" class="nav-btn flex flex-col items-center justify-center gap-1 text-emerald-400 transition">
@@ -419,9 +385,7 @@
     </nav>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- EVRENSEL MODAL PENCERE (Alert/Confirm yerine özel UI) -->
-  <!-- ========================================================= -->
+  <!-- EVRENSEL MODAL PENCERE -->
   <div id="modalBackdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div id="modalContent" class="w-full max-w-md bg-[#111827] border-t sm:border border-gray-700 rounded-t-3xl sm:rounded-2xl p-5 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
@@ -434,26 +398,16 @@
     </div>
   </div>
 
-  <!-- FIREBASE & UYGULAMA MANTIĞI -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <!-- YEREL HAFIZA (localStorage) + OFFLINE PWA MANTIĞI -->
+  <script>
+    const STORAGE_KEY = '1m_hedaf_state_v1';
 
-    // Ortam değişkenleri
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'personal-finance-1m';
-    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-    const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
-
-    let app = null, db = null, auth = null, currentUser = null, unsubscribeState = null;
-
-    // Varsayılan Başlangıç Verileri (Kullanıcının belirttiği tüm rakamlar)
     function createDefaultState() {
       return {
         goalAmount: 1000000,
-        weeklyLimit: 4200,
+        weeklyLimit: 4210,
         ppfBalance: 0,
-        ppfWeeklyRate: 0.59, // %0,59 haftalık net (~%2,55 aylık net, %17,5 stopaj sonrası)
+        ppfWeeklyRate: 0.59,
         ppfTotalYield: 0,
         deductFixedShare: true,
         incomes: [
@@ -461,39 +415,55 @@
           { id: 'inc-2', name: 'Öğrenci 2', amount: 3000, period: 'weekly', active: true },
           { id: 'inc-3', name: 'Öğrenci 3', amount: 2000, period: 'weekly', active: true },
           { id: 'inc-4', name: 'Öğrenci 4', amount: 1000, period: 'weekly', active: true },
-          { id: 'inc-5', name: 'İşsizlik Maaşı (Ayın 5\'i)', amount: 23200, period: 'monthly', active: true }
+          { id: 'inc-5', name: 'İşsizlik Maaşı (Ayın 5\'i)', amount: 23200, period: 'monthly', active: true },
+          { id: 'inc-6', name: 'Yeni Öğrenci (Ocak 2027)', amount: 3000, period: 'monthly', active: false }
         ],
         fixedExpenses: [
           { id: 'fix-1', name: 'Kira ve Doğalgaz/Fatura (Ayın 15\'i)', amount: 12500, period: 'monthly', active: true },
-          { id: 'fix-2', name: 'Kredi 1 Taksiti (Ayın 25\'i)', amount: 10000, period: 'monthly', active: true },
-          { id: 'fix-3', name: 'Kredi 2 Taksiti (Ayın 25\'i)', amount: 10000, period: 'monthly', active: true }
+          { id: 'fix-2', name: 'Kredi 1 Taksiti (Ayın 25\'i)', amount: 9250, period: 'monthly', active: true },
+          { id: 'fix-3', name: 'Kredi 2 Taksiti (Ayın 25\'i)', amount: 9250, period: 'monthly', active: true }
         ],
         weeklyExpenses: [
           { id: 'wex-1', name: 'Sigara (Günlük 130 ₺)', amount: 910, period: 'weekly', active: true },
           { id: 'wex-2', name: 'Yemekhane ve Temel Market', amount: 1080, period: 'weekly', active: true },
           { id: 'wex-3', name: 'Dışarıda Yemek (Haftada 2 gün)', amount: 1000, period: 'weekly', active: true },
-          { id: 'wex-4', name: 'Ulaşım / Otobüs', amount: 100, period: 'weekly', active: true },
-          { id: 'wex-5', name: 'Ekstra / Keyfi Pay', amount: 750, period: 'weekly', active: true }
+          { id: 'wex-4', name: 'Ulaşım / Otobüs', amount: 150, period: 'weekly', active: true },
+          { id: 'wex-5', name: 'Ekstra / Keyfi Tavan', amount: 1070, period: 'weekly', active: true }
         ],
         debts: [
-          { id: 'dbt-1', name: 'Kredi 1 (10 Taksit)', remaining: 100000, total: 100000, installment: 10000 },
-          { id: 'dbt-2', name: 'Kredi 2 (12 Taksit)', remaining: 120000, total: 120000, installment: 10000 },
+          { id: 'dbt-1', name: 'Kredi 1', remaining: 100000, total: 100000, installment: 9250 },
+          { id: 'dbt-2', name: 'Kredi 2', remaining: 120000, total: 120000, installment: 9250 },
           { id: 'dbt-3', name: 'Arkadaşa Borç', remaining: 20000, total: 20000, installment: 20000 },
           { id: 'dbt-4', name: 'Diğer Kişiye Borç', remaining: 5000, total: 5000, installment: 5000 },
           { id: 'dbt-5', name: 'Kredi Kartı', remaining: 13000, total: 13000, installment: 13000 },
           { id: 'dbt-6', name: 'Nakit Avans', remaining: 10000, total: 10000, installment: 10000 }
         ],
         receivables: [
-          { id: 'rec-1', name: 'Arkadaştan Alacak', amount: 27000 }
+          { id: 'rec-1', name: 'Arkadaştan Alacak (Ocak 2027)', amount: 27000 }
         ],
-        currentWeekEntries: [], // { id, type: 'income'|'expense', name, amount, date }
-        weekHistory: [] // { id, dateLabel, income, expense, fixedShare, addedToPpf, yieldEarned, endPpfBalance }
+        currentWeekEntries: [],
+        weekHistory: []
       };
     }
 
-    let state = createDefaultState();
+    function loadFromLocalStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const def = createDefaultState();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(def));
+          return def;
+        }
+        const parsed = JSON.parse(raw);
+        return { ...createDefaultState(), ...parsed };
+      } catch (err) {
+        console.error('localStorage okuma hatası:', err);
+        return createDefaultState();
+      }
+    }
 
-    // Yardımcı Format Fonksiyonları
+    let state = loadFromLocalStorage();
+
     const fmt = (n) => new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 0 }).format(Math.round(n || 0)) + ' ₺';
     const uid = () => 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
 
@@ -515,29 +485,22 @@
       }, 3000);
     }
 
-    // Firestore Kayıt Fonksiyonu (Kural 1 ve Kural 3'e uygun)
-    async function saveState() {
-      renderAll();
-      if (!db || !currentUser) return;
+    function saveState() {
       try {
-        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'finance', 'state');
-        await setDoc(ref, state);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (err) {
-        console.error('Firestore kayıt hatası:', err);
-        showToast('Buluta kaydedilirken hata oluştu.', 'danger');
+        console.error('localStorage kayıt hatası:', err);
+        showToast('Tarayıcı hafızasına yazılamadı!', 'danger');
       }
+      renderAll();
     }
 
-    // =========================================================
-    // HESAPLAMA MOTORU
-    // =========================================================
     function calcPlanMetrics() {
-      // Aylık kalemleri haftalığa çevirmek için 4.33 hafta/ay katsayısı kullanılır
       const toWeekly = (item) => {
         if (!item.active) return 0;
         if (item.period === 'weekly') return Number(item.amount) || 0;
         if (item.period === 'monthly') return (Number(item.amount) || 0) / 4.33;
-        return 0; // Tek seferlik düzenli plana eklenmez
+        return 0;
       };
 
       const weeklyIncome = state.incomes.reduce((s, i) => s + toWeekly(i), 0);
@@ -550,7 +513,6 @@
       const totalReceivable = state.receivables.reduce((s, r) => s + Math.max(0, Number(r.amount) || 0), 0);
       const netWorth = state.ppfBalance + totalReceivable - totalDebt;
 
-      // 1 Milyon TL hedefine bileşik getiriyle tahmini ulaşma süresi (hafta)
       let etaText = 'Ulaşıldı! 🎉';
       if (state.ppfBalance < state.goalAmount) {
         if (weeklyNetSurplus <= 0 && state.ppfBalance <= 0) {
@@ -587,13 +549,13 @@
       };
     }
 
-    // =========================================================
-    // ARAYÜZ RENDER FONKSİYONLARI
-    // =========================================================
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+
     function renderAll() {
       const m = calcPlanMetrics();
 
-      // 1. ÜST HEDEF BAREMİ
       const goalPct = state.goalAmount > 0 ? Math.min(100, Math.max(0, (state.ppfBalance / state.goalAmount) * 100)) : 0;
       const remainingGoal = Math.max(0, state.goalAmount - state.ppfBalance);
       document.getElementById('goalAmountText').textContent = fmt(state.goalAmount);
@@ -602,7 +564,6 @@
       document.getElementById('headerPpfText').textContent = fmt(state.ppfBalance);
       document.getElementById('headerRemainingGoalText').textContent = fmt(remainingGoal);
 
-      // 2. ÖZET KARTLARI
       const estWeeklyYield = state.ppfBalance * ((Number(state.ppfWeeklyRate) || 0) / 100);
       document.getElementById('cardPpfBalance').textContent = fmt(state.ppfBalance);
       document.getElementById('cardPpfWeeklyYield').textContent = `Haftalık +${fmt(estWeeklyYield)} getiri`;
@@ -614,10 +575,9 @@
       document.getElementById('cardGoalEta').textContent = m.etaText;
       document.getElementById('cardWeeklySurplusHint').textContent = `Plan: ${m.weeklyNetSurplus >= 0 ? '+' : ''}${fmt(m.weeklyNetSurplus)}/hf`;
 
-      // 3. HAFTALIK HARCAMA LİMİTİ & DURDURUCU UYARI SİSTEMİ
       const cwIncome = state.currentWeekEntries.filter(e => e.type === 'income').reduce((s, e) => s + Number(e.amount), 0);
       const cwSpent = state.currentWeekEntries.filter(e => e.type === 'expense').reduce((s, e) => s + Number(e.amount), 0);
-      const limit = Math.max(1, Number(state.weeklyLimit) || 4200);
+      const limit = Math.max(1, Number(state.weeklyLimit) || 4210);
       const limitPct = (cwSpent / limit) * 100;
       const remainingLimit = Math.max(0, limit - cwSpent);
 
@@ -641,7 +601,7 @@
         pctText.className = 'text-xs font-bold text-rose-400';
         banner.className = 'rounded-xl p-3 mb-3 text-xs font-bold flex items-start gap-2 bg-rose-500/20 text-rose-200 border border-rose-500/50';
         icon.textContent = '🛑';
-        msg.textContent = `DUR! Haftalık harcama sınırını ${fmt(cwSpent - limit)} aştın! Planın dışına çıkıyorsun, ekstra harcamaları durdur.`;
+        msg.textContent = `DUR! Haftalık harcama sınırını ${fmt(cwSpent - limit)} aştın! Ekstra harcamaları durdur.`;
       } else if (limitPct >= 75) {
         limitCard.classList.add('border-amber-500/60');
         bar.className = 'h-full bg-amber-400 rounded-full transition-all duration-300';
@@ -658,7 +618,6 @@
         msg.textContent = `Plan dahilindesin, harika gidiyorsun. Kalan limit: ${fmt(remainingLimit)}`;
       }
 
-      // 4. BU HAFTANIN ÖZETİ
       const fixedShareToDeduct = state.deductFixedShare ? m.weeklyFixedShare : 0;
       const cwTotalOut = cwSpent + fixedShareToDeduct;
       const cwSurplus = cwIncome - cwTotalOut;
@@ -673,7 +632,7 @@
 
       const cwList = document.getElementById('currentWeekEntriesList');
       if (state.currentWeekEntries.length === 0) {
-        cwList.innerHTML = `<div class="text-center py-4 text-xs text-gray-500 bg-[#0D1322] rounded-xl border border-dashed border-gray-800">Bu hafta henüz giriş yapmadın. Yukarıdan <strong>+ Harcama / Gelir</strong> gir veya <strong>Plandan Doldur</strong>'a bas.</div>`;
+        cwList.innerHTML = `<div class="text-center py-4 text-xs text-gray-500 bg-[#0D1322] rounded-xl border border-dashed border-gray-800">Bu hafta henüz giriş yapmadın. <strong>+ Harcama / Gelir</strong> gir veya <strong>Plandan Doldur</strong>'a bas.</div>`;
       } else {
         cwList.innerHTML = state.currentWeekEntries.map(e => `
           <div class="flex items-center justify-between bg-[#161F33] px-3 py-2 rounded-xl border border-gray-800/80 text-xs">
@@ -689,7 +648,6 @@
         `).join('');
       }
 
-      // 5. PLAN SEKMESİ
       document.getElementById('planWeeklyIncome').textContent = fmt(m.weeklyIncome);
       document.getElementById('planWeeklyExpense').textContent = fmt(m.weeklyTotalExpense);
       const pNet = document.getElementById('planWeeklyNet');
@@ -700,13 +658,11 @@
       renderPlanList('fixedExpenseList', state.fixedExpenses, 'fixedExpenses', 'text-amber-400');
       renderPlanList('weeklyExpenseList', state.weeklyExpenses, 'weeklyExpenses', 'text-rose-400');
 
-      // 6. BORÇLAR & ALACAKLAR SEKMESİ
       document.getElementById('debtTabTotalDebt').textContent = fmt(m.totalDebt);
       document.getElementById('debtTabTotalReceivable').textContent = fmt(m.totalReceivable);
       renderReceivables();
       renderDebts();
 
-      // 7. PPF & GEÇMİŞ SEKMESİ
       document.getElementById('ppfTabBalance').textContent = fmt(state.ppfBalance);
       document.getElementById('ppfRateBadge').textContent = `Haftalık %${String(state.ppfWeeklyRate).replace('.', ',')} Net`;
       document.getElementById('ppfTotalYieldEarned').textContent = '+' + fmt(state.ppfTotalYield);
@@ -714,10 +670,6 @@
       document.getElementById('ppfEstMonthlyYield').textContent = '+' + fmt(state.ppfBalance * monthlyRate);
       renderPpfChart();
       renderWeekHistory();
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
 
     function renderPlanList(containerId, items, listKey, colorClass) {
@@ -728,10 +680,10 @@
       }
       const periodLabels = { weekly: 'Haftalık', monthly: 'Aylık', once: 'Tek Seferlik' };
       el.innerHTML = items.map(item => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${item.active ? 'bg-[#161F33] border-gray-800' : 'bg-[#0D1322] border-gray-800/50 opacity-50'}">
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${item.active ? 'bg-[#161F33] border-gray-800' : 'bg-[#0D1322] border-gray-800/50 opacity-60'}">
           <div class="flex items-center gap-2.5 min-w-0">
-            <button onclick="togglePlanItem('${listKey}', '${item.id}')" class="w-9 h-5 rounded-full transition relative shrink-0 ${item.active ? 'bg-emerald-500' : 'bg-gray-700'}" title="Aktif/Pasif">
-              <span class="absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all ${item.active ? 'left-4.5 right-0.5' : 'left-0.5'}"></span>
+            <button onclick="togglePlanItem('${listKey}', '${item.id}')" class="w-10 h-5 rounded-full transition relative shrink-0 ${item.active ? 'bg-emerald-500' : 'bg-gray-700'}" title="Aktif/Pasif">
+              <span class="absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all ${item.active ? 'left-5' : 'left-0.5'}"></span>
             </button>
             <div class="min-w-0">
               <p class="text-xs font-semibold text-gray-100 truncate ${item.active ? '' : 'line-through'}">${escapeHtml(item.name)}</p>
@@ -864,9 +816,6 @@
       `).join('');
     }
 
-    // =========================================================
-    // MODAL SİSTEMİ
-    // =========================================================
     const modalBackdrop = document.getElementById('modalBackdrop');
     const modalTitle = document.getElementById('modalTitle');
     const modalBody = document.getElementById('modalBody');
@@ -882,9 +831,6 @@
     document.getElementById('closeModalBtn').addEventListener('click', closeModal);
     modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeModal(); });
 
-    // =========================================================
-    // KULLANICI ETKİLEŞİMLERİ (WINDOW GLOBAL)
-    // =========================================================
     window.togglePlanItem = (listKey, id) => {
       const item = state[listKey].find(x => x.id === id);
       if (item) {
@@ -1049,11 +995,6 @@
       showToast('Borç kaydı silindi.', 'warn');
     };
 
-    // =========================================================
-    // BUTON OLAYLARI
-    // =========================================================
-
-    // Alt Navigasyon
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const target = btn.dataset.tab;
@@ -1069,7 +1010,6 @@
       });
     });
 
-    // Hızlı Harcama / Gelir Ekleme
     function openQuickEntry(type) {
       openModal(type === 'expense' ? 'Haftalık Harcama Gir' : 'Haftalık Gelir Gir', `
         <div>
@@ -1095,7 +1035,6 @@
     document.getElementById('quickAddExpenseBtn').addEventListener('click', () => openQuickEntry('expense'));
     document.getElementById('quickAddIncomeBtn').addEventListener('click', () => openQuickEntry('income'));
 
-    // Plandan Doldur
     document.getElementById('fillFromPlanBtn').addEventListener('click', () => {
       const entries = [];
       state.incomes.filter(i => i.active).forEach(i => {
@@ -1107,16 +1046,14 @@
       });
       state.currentWeekEntries = entries;
       saveState();
-      showToast('Aktif planın bu haftaya yüklendi. Değişiklik varsa düzenleyebilirsin.');
+      showToast('Aktif planın bu haftaya yüklendi.');
     });
 
-    // Sabit Gider Payı Checkbox
     document.getElementById('deductFixedShareCheckbox').addEventListener('change', (e) => {
       state.deductFixedShare = e.target.checked;
       saveState();
     });
 
-    // Haftayı Kapat ve PPF'ye Aktar
     document.getElementById('closeWeekBtn').addEventListener('click', () => {
       const m = calcPlanMetrics();
       const cwIncome = state.currentWeekEntries.filter(e => e.type === 'income').reduce((s, e) => s + Number(e.amount), 0);
@@ -1160,7 +1097,6 @@
       };
     });
 
-    // Hedef Tutarı Düzenle
     document.getElementById('editGoalBtn').addEventListener('click', () => {
       openModal('Birikim Hedefini Düzenle', `
         <div>
@@ -1180,7 +1116,6 @@
       };
     });
 
-    // Haftalık Limit Düzenle
     document.getElementById('editLimitBtn').addEventListener('click', () => {
       openModal('Haftalık Harcama Limitini Düzenle', `
         <div>
@@ -1200,7 +1135,6 @@
       };
     });
 
-    // PPF Manuel Bakiye Düzeltme
     document.getElementById('ppfManualAdjustBtn').addEventListener('click', () => {
       openModal('PPF Bakiyesini Düzelt', `
         <div>
@@ -1220,20 +1154,32 @@
       };
     });
 
-    // Ayarlar Modalı (PPF Oranı + Veri Sıfırlama)
     document.getElementById('openSettingsBtn').addEventListener('click', () => {
-      openModal('Uygulama Ayarları', `
+      openModal('Ayarlar & JSON Yedek', `
         <div>
           <label class="block text-xs text-gray-400 mb-1">Haftalık Net PPF Getiri Oranı (%)</label>
           <input id="ppfRateInput" type="number" step="0.01" value="${state.ppfWeeklyRate}" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0D1322] border border-gray-700 text-white text-sm font-bold" />
           <p class="text-[10px] text-gray-500 mt-1">Varsayılan %0,59 (Aylık ~%2,55 net, %17,5 stopaj sonrası)</p>
         </div>
         <button id="saveSettingsBtn" class="w-full py-3 rounded-xl bg-emerald-500 text-gray-950 font-bold text-sm">Ayarları Kaydet</button>
+
+        <div class="pt-3 border-t border-gray-800 space-y-2">
+          <p class="text-xs font-semibold text-gray-300">JSON Yedekleme & Geri Yükleme</p>
+          <div class="flex gap-2">
+            <button id="copyBackupBtn" class="flex-1 py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 text-xs font-bold">Yedeği Kopyala</button>
+            <button id="applyBackupBtn" class="flex-1 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/30 text-xs font-bold">Yedekten Yükle</button>
+          </div>
+          <textarea id="backupJsonBox" rows="3" placeholder="Yedek JSON metni burada görünür veya buraya yapıştırıp 'Yedekten Yükle'ye basabilirsin..." class="w-full p-2.5 rounded-xl bg-[#0D1322] border border-gray-700 text-[11px] font-mono text-gray-200"></textarea>
+        </div>
+
         <div class="pt-3 border-t border-gray-800">
-          <p class="text-[11px] text-gray-500 mb-2">Kişisel Hesap Kimliği: <span class="text-gray-300 font-mono break-all">${currentUser ? currentUser.uid : 'Yerel Mod'}</span></p>
           <button id="resetDataBtn" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 border border-rose-500/30 text-xs font-bold">Başlangıç Verilerine Sıfırla</button>
         </div>
       `);
+
+      const jsonBox = document.getElementById('backupJsonBox');
+      jsonBox.value = JSON.stringify(state);
+
       document.getElementById('saveSettingsBtn').onclick = () => {
         const rate = Number(document.getElementById('ppfRateInput').value);
         if (rate >= 0) {
@@ -1243,6 +1189,32 @@
           showToast('PPF getiri oranı güncellendi.');
         }
       };
+
+      document.getElementById('copyBackupBtn').onclick = async () => {
+        const text = JSON.stringify(state);
+        jsonBox.value = text;
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('JSON yedeği panoya kopyalandı!');
+        } catch {
+          jsonBox.select();
+          document.execCommand('copy');
+          showToast('Yedek metni seçildi/kopyalandı.');
+        }
+      };
+
+      document.getElementById('applyBackupBtn').onclick = () => {
+        try {
+          const parsed = JSON.parse(jsonBox.value.trim());
+          state = { ...createDefaultState(), ...parsed };
+          saveState();
+          closeModal();
+          showToast('Yedek veriler başarıyla geri yüklendi!');
+        } catch {
+          showToast('Geçersiz JSON metni! Lütfen kopyaladığın yedeği eksiksiz yapıştır.', 'danger');
+        }
+      };
+
       document.getElementById('resetDataBtn').onclick = () => {
         state = createDefaultState();
         saveState();
@@ -1251,65 +1223,22 @@
       };
     });
 
-    // =========================================================
-    // FIREBASE BAŞLATMA VE KİMLİK DOĞRULAMA (KURAL 3)
-    // =========================================================
-    async function initApp() {
-      const overlay = document.getElementById('loadingOverlay');
-      const statusText = document.getElementById('authStatusText');
-
-      try {
-        if (firebaseConfig) {
-          app = initializeApp(firebaseConfig);
-          db = getFirestore(app);
-          auth = getAuth(app);
-
-          // Önce özel token ile giriş, yoksa anonim giriş
-          if (initialAuthToken) {
-            await signInWithCustomToken(auth, initialAuthToken);
-          } else {
-            await signInAnonymously(auth);
-          }
-
-          onAuthStateChanged(auth, (user) => {
-            if (!user) return;
-            currentUser = user;
-            statusText.textContent = 'Bulut verilerin senkronize ediliyor...';
-
-            const stateRef = doc(db, 'artifacts', appId, 'users', user.uid, 'finance', 'state');
-            if (unsubscribeState) unsubscribeState();
-
-            unsubscribeState = onSnapshot(stateRef, (snap) => {
-              if (snap.exists()) {
-                state = { ...createDefaultState(), ...snap.data() };
-              } else {
-                // İlk kez açılıyorsa başlangıç verilerini kaydet
-                state = createDefaultState();
-                setDoc(stateRef, state).catch(console.error);
-              }
-              renderAll();
-              overlay.style.opacity = '0';
-              setTimeout(() => overlay.classList.add('hidden'), 300);
-            }, (error) => {
-              console.error('Firestore dinleme hatası:', error);
-              renderAll();
-              overlay.classList.add('hidden');
-              showToast('Bulut bağlantısında sorun oluştu, yerel görünüm aktif.', 'warn');
-            });
-          });
-        } else {
-          // Firebase yapılandırması yoksa doğrudan çalış
-          renderAll();
-          overlay.classList.add('hidden');
-        }
-      } catch (err) {
-        console.error('Başlatma hatası:', err);
-        renderAll();
-        overlay.classList.add('hidden');
-      }
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
     }
 
-    initApp();
+    (function initApp() {
+      const overlay = document.getElementById('loadingOverlay');
+      const statusText = document.getElementById('authStatusText');
+      statusText.textContent = 'Kayıtlı veriler yüklendi';
+      renderAll();
+      setTimeout(() => {
+        overlay.style.opacity = '0';
+        setTimeout(() => overlay.classList.add('hidden'), 250);
+      }, 150);
+    })();
   </script>
 </body>
 </html>
